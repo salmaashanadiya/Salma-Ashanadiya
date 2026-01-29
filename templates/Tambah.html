@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Nilai Siswa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+            padding: 30px;
+        }
+
+        .container {
+            width: 520px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.45);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #b03060;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 14px;
+            color: #8b3a62;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: 1px solid #f2b5c4;
+            background: #fff7fa;
+            color: #6b2f4a;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #e75480;
+            background: #ffffff;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 24px;
+            width: 100%;
+            padding: 12px;
+            background: #e75480;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .btn {
+            margin-top: 12px;
+            width: 100%;
+            padding: 12px;
+            background: #f6a5c0;
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌸 Tambah Nilai Siswa</h2>
+
+    <form method="POST">
+        <label>Siswa</label>
+        <select name="salma_nis" required>
+            <option value="">-- Pilih Siswa --</option>
+            {% for s in siswa %}
+            <option value="{{ s.salma_nis }}">
+                {{ s.salma_nis }} - {{ s.salma_nama }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Mata Pelajaran</label>
+        <select name="salma_id_mapel" required>
+            <option value="">-- Pilih Mata Pelajaran --</option>
+            {% for m in mapel %}
+            <option value="{{ m.salma_id_mapel }}">
+                {{ m.salma_nama_mapel }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Nilai Pengetahuan</label>
+        <input type="number" name="salma_nilai_pengetahuan" min="0" max="100" required>
+
+        <label>Nilai Keterampilan</label>
+        <input type="number" name="salma_nilai_keterampilan" min="0" max="100" required>
+
+        <label>Tahun Ajaran</label>
+        <input type="text" name="salma_tahun_ajaran" placeholder="2024/2025" required>
+
+        <label>Semester</label>
+        <select name="salma_semester" required>
+            <option value="">-- Pilih Semester --</option>
+            <option value="Ganjil">Ganjil</option>
+            <option value="Genap">Genap</option>
+        </select>
+
+        <label>Predikat</label>
+        <select name="salma_predikat" required>
+            <option value="">-- Pilih Predikat --</option>
+            <option value="A">A (Sangat Baik)</option>
+            <option value="B">B (Baik)</option>
+            <option value="C">C (Cukup)</option>
+            <option value="D">D (Kurang)</option>
+        </select>
+
+        <button type="submit">Tambah Data</button>
+        <a href="/" class="btn">Kembali</a>
+    </form>
+</div>
+
+</body>
+</html>

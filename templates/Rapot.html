@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Hasil Belajar</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 40px;
+            color: #000;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .left, .right {
+            width: 45%;
+        }
+
+        .left p, .right p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table th, table td {
+            border: 1px solid #85a9f7;
+            padding: 8px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #8eb7f3;
+        }
+
+        /* ===== CETAK ===== */
+        .cetak {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        @media print {
+            .cetak {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<center>
+    <h2>Laporan Hasil Belajar</h2>
+
+    <div class="header">
+        <div class="left">
+            <p><b>NIS</b> : {{ siswa.salma_nis }}</p>
+            <p><b>Nama</b> : {{ siswa.salma_nama }}</p>
+            <p><b>Kelas</b> : {{ siswa.salma_nama_kelas }}</p>
+        </div>
+
+        <div class="right">
+            <p><b>Semester</b> : {{ semester }}</p>
+            <p><b>Tahun Ajaran</b> : {{ tahun_ajaran }}</p>
+        </div>
+    </div>
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Mata Pelajaran</th>
+            <th>Pengetahuan</th>
+            <th>Keterampilan</th>
+            <th>Nilai Akhir</th>
+            <th>Keterangan</th>
+        </tr>
+
+        {% for n in nilai %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ n.salma_nama_mapel }}</td>
+            <td>{{ n.salma_nilai_pengetahuan }}</td>
+            <td>{{ n.salma_nilai_keterampilan }}</td>
+            <td>{{ n.salma_nilai_akhir }}</td>
+            <td>{{ n.salma_keterangan }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div class="cetak">
+        <a href="/cetak/{{ siswa.salma_nis }}" target="_blank">
+            Cetak PDF
+        </a>
+    </div>
+</center>
+</body>
+</html>

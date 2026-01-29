@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Nilai Siswa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #b03060;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-form select {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #f2b5c4;
+            background: #fff7fa;
+            color: #8b3a62;
+            min-width: 180px;
+            outline: none;
+        }
+
+        .filter-form button,
+        .filter-form a {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            background: #e75480;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        thead {
+            background: #f6a5c0;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fff5f8;
+        }
+
+        tbody tr:hover {
+            background: #ffe1ec;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: #b56576;
+            font-style: italic;
+        }
+        .aksi {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .btn-edit {
+            background: #f6a5c0;
+        }
+
+        .btn-hapus {
+            background: #e75480;
+        }
+
+        .btn-cetak {
+            background: #d16ba5;
+        }
+
+        .action-btn:hover {
+            opacity: 0.85;
+            transform: scale(1.05);
+        }
+
+
+    </style>
+</head>
+<body>
+<center>
+<div class="card">
+    <h2>🌸 Data Nilai Siswa</h2><br>
+    <div style="text-align:center; margin-bottom:15px;">
+        <a href="/tambah"
+           style="background:#e75480; color:white; padding:10px 16px;
+                  border-radius:12px; text-decoration:none; font-weight:500;">
+            + Tambah Data
+        </a>
+        <a href="/pilih-siswa" class="btn-cetak"
+           style="background:#e75480; color:white; padding:10px 16px;
+                  border-radius:12px; text-decoration:none; font-weight:500;">
+            Cetak Data Siswa
+        </a>
+    </div>
+     <br>
+    <form method="POST" action="/data" class="filter-form">
+        <select name="nis">
+            <option value="">Pilih Siswa</option>
+            {% for s in list_siswa %}
+            <option value="{{ s.salma_nis }}">
+                {{ s.salma_nis }} - {{ s.salma_nama }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="semester">
+            <option value="">Semester</option>
+            <option value="Ganjil">Ganjil</option>
+            <option value="Genap">Genap</option>
+        </select>
+
+        <select name="tahun">
+            <option value="">Tahun Ajaran</option>
+            <option value="2023-2024">2023-2024</option>
+            <option value="2024-2025">2024-2025</option>
+            <option value="2025-2026">2025-2026</option>
+        </select>
+
+        <button type="submit">Filter</button>
+        <a href="/">Reset</a>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NIS</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Mapel</th>
+                <th>Pengetahuan</th>
+                <th>Keterampilan</th>
+                <th>Nilai Akhir</th>
+                <th>Semester</th>
+                <th>Tahun</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if siswa %}
+                {% for s in siswa %}
+                <tr>
+                    <td>{{ s.salma_id_nilai }}</td>
+                    <td>{{ s.salma_nis }}</td>
+                    <td>{{ s.salma_nama }}</td>
+                    <td>{{ s.salma_nama_kelas }}</td>
+                    <td>{{ s.salma_nama_mapel }}</td>
+                    <td>{{ s.salma_nilai_pengetahuan }}</td>
+                    <td>{{ s.salma_nilai_keterampilan }}</td>
+                    <td>{{ "%.2f"|format(s.salma_nilai_akhir) }}</td>
+                    <td>{{ s.salma_semester }}</td>
+                    <td>{{ s.salma_tahun_ajaran }}</td>
+                    <td>{{ s.salma_keterangan }}</td>
+                   <td>
+                        <div class="aksi">
+                            <a href="/edit/{{ s.salma_id_nilai }}"
+                            class="action-btn btn-edit">
+                                Edit
+                            </a>
+
+                            <a href="/hapus/{{ s.salma_id_nilai }}"
+                            class="action-btn btn-hapus"
+                            onclick="return confirm('Yakin mau hapus data ini?')">
+                                Hapus
+                            </a> <br>
+
+                            <a href="/cetak/{{ s.salma_nis }}"
+                            class="action-btn btn-cetak"
+                            target="_blank">
+                                Cetak
+                            </a>
+                        </div>
+                    </td>
+
+
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="12" class="empty">
+                        Data tidak ditemukan 🌷
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+</center>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pilih Siswa</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+            font-family: "Segoe UI", sans-serif;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #b03060;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        a {
+            display: block;
+            padding: 12px;
+            background: #f6a5c0;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        a:hover {
+            background: #e75480;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🌸 Pilih Nama Siswa</h2>
+
+    <ul>
+        {% for s in siswa %}
+        <li>
+                    <a href="/cetak/{{ s.salma_nis }}" target="_blank">
+                        <strong>{{ s.salma_nama }}</strong>
+                        <br>
+                        <small>
+                            {{ s.salma_nis }} • {{ s.salma_nama_kelas }} • {{ s.salma_jenis_kelamin }}
+                        </small>
+                        <br>
+                        <small>
+                            Semester {{ s.salma_semester }} • {{ s.salma_tahun_ajaran }}
+                        </small>
+                    </a>
+
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
